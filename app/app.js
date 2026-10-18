@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "v0.8";
+  const APP_VERSION = "v0.9";
   const STORAGE_KEY = "goose-choose-state-v1";
   const LANGUAGE_KEY = "goose-choose-language";
   const THEME_KEY = "goose-choose-theme";
@@ -11,6 +11,27 @@
     ga: "https://forms.gle/6etGaDZZS8YaDP8h6"
   };
   const UPDATE_LOG = [
+    {
+      version: "v0.9",
+      date: "2026-10-10",
+      items: {
+        en: [
+          "Refined the animation for the Slots picker.",
+          "Fixed issues that prevented the favicon from displaying correctly.",
+          "Refined the welcome popup to improve readability."
+        ],
+        ko: [
+          "슬롯 선택기의 애니메이션을 개선했습니다.",
+          "파비콘이 올바르게 표시되지 않던 문제를 수정했습니다.",
+          "가독성을 높이기 위해 환영 팝업을 개선했습니다."
+        ],
+        ga: [
+          "Cuireadh feabhas ar bheochan an roghnóra Sliotán.",
+          "Ceartaíodh fadhbanna a chuir cosc ar dheilbhín an tsuímh a thaispeáint i gceart.",
+          "Cuireadh feabhas ar an bpreabfhuinneog fáilte chun í a dhéanamh níos soléite."
+        ]
+      }
+    },
     {
       version: "v0.8",
       date: "2026-10-10",
@@ -160,15 +181,13 @@
       welcomeAppearanceLabel: "Appearance",
       welcomeTitle: "Welcome to Goose Choose!",
       welcomeQuestion: "Having trouble making a decision?",
-      welcomeIntro: "Let the goose help you weigh the pros and cons. Here's how:",
+      welcomeIntro: "Let the goose help you weigh your options! Here's how:",
       welcomeStep1: "Ask your question",
-      welcomeStep1Body: "Enter a decision, like “Should I switch to a new office?” or “Who should I vote for?” Stick with Yea and Nay or customize your options.",
+      welcomeStep1Body: "Enter a decision you need help making. Choose Yea or Nay, or customize your options.",
       welcomeStep2: "Weigh your considerations",
-      welcomeStep2Body: "Add reasons for or against your decision. Score each from -5 (strongly against) to +5 (strongly in favor). Neutral gets a 0.",
+      welcomeStep2Body: "Add reasons for or against your decision, scoring each from -5 to +5.",
       welcomeStep3: "See where the goose leans",
-      welcomeStep3Body: "Goose Choose organizes your points and adds up their scores. The goose’s recommendation changes as you weigh the evidence.",
-      welcomeConclusion: "The final decision is always yours.",
-      welcomeConclusionBody: "Goose Choose just helps you see things a little more clearly.",
+      welcomeStep3Body: "Watch the goose weigh your considerations and see which option comes out ahead!",
       welcomeStart: "Let's Get Choosing!",
       welcomeRemember: "Don't show this again",
       howItWorks: "How It Works",
@@ -281,15 +300,13 @@
       welcomeAppearanceLabel: "화면 모드",
       welcomeTitle: "구스추즈에 오신 걸 환영해요!",
       welcomeQuestion: "결정하기 어려우신가요?",
-      welcomeIntro: "거위와 함께 장단점을 차근차근 따져 보세요. 이렇게 시작하면 돼요:",
+      welcomeIntro: "거위와 함께 선택지를 따져 보세요! 이렇게 시작해요:",
       welcomeStep1: "질문을 입력하세요",
-      welcomeStep1Body: "“새 사무실로 옮길까?” 또는 “누구에게 투표할까?”처럼 고민 중인 결정을 적어 보세요. 찬성과 반대를 그대로 쓰거나 선택지를 직접 정할 수 있어요.",
+      welcomeStep1Body: "고민 중인 결정을 입력하세요. 찬성과 반대를 쓰거나 선택지를 직접 정해 보세요.",
       welcomeStep2: "고려 사항에 점수를 매겨 보세요",
-      welcomeStep2Body: "찬성하거나 반대하는 이유를 포인트로 추가하세요. -5(강한 반대)부터 +5(강한 찬성)까지 점수를 매기고, 중립적인 내용은 0으로 두세요.",
+      welcomeStep2Body: "결정에 찬성하거나 반대하는 이유를 추가하고, 각각 -5부터 +5까지 점수를 매겨 보세요.",
       welcomeStep3: "거위가 어느 쪽으로 기우는지 보세요",
-      welcomeStep3Body: "구스추즈가 포인트를 정리하고 총점을 계산해요. 고려 사항의 무게에 따라 거위의 추천도 달라져요.",
-      welcomeConclusion: "최종 결정은 언제나 여러분의 몫이에요.",
-      welcomeConclusionBody: "구스추즈는 생각을 조금 더 명확하게 정리하도록 도와줄 뿐이에요.",
+      welcomeStep3Body: "거위가 고려 사항을 저울질하는 모습을 보며 어느 쪽이 앞서는지 확인하세요!",
       welcomeStart: "선택을 시작해 볼까요!",
       welcomeRemember: "다시 보지 않기",
       howItWorks: "사용 방법",
@@ -402,15 +419,13 @@
       welcomeAppearanceLabel: "Cuma",
       welcomeTitle: "Fáilte go Gús Tsús!",
       welcomeQuestion: "An bhfuil sé deacair cinneadh a dhéanamh?",
-      welcomeIntro: "Lig don ghé cabhrú leat na buntáistí agus na míbhuntáistí a mheá. Seo mar a oibríonn sé:",
+      welcomeIntro: "Lig don ghé cabhrú leat do roghanna a mheá! Seo mar a oibríonn sé:",
       welcomeStep1: "Cuir do cheist",
-      welcomeStep1Body: "Scríobh an cinneadh atá romhat, mar shampla “Ar cheart dom aistriú go hoifig nua?” nó “Cé dó ar cheart dom vótáil?” Is féidir Yea agus Nay a úsáid nó do roghanna féin a chur isteach.",
+      welcomeStep1Body: "Cuir isteach cinneadh a bhfuil cabhair uait leis. Roghnaigh Yea nó Nay, nó cuir isteach do roghanna féin.",
       welcomeStep2: "Meáigh na cúiseanna",
-      welcomeStep2Body: "Cuir pointí leis ar son nó in aghaidh do chinnidh. Tabhair scór ó -5 (go láidir ina aghaidh) go +5 (go láidir ar a shon) do gach pointe. Tabhair 0 do phointí neodracha.",
+      welcomeStep2Body: "Cuir cúiseanna ar son nó in aghaidh do chinnidh leis, agus tabhair scór ó -5 go +5 do gach ceann.",
       welcomeStep3: "Féach cén treo a bhfuil an ghé ag claonadh",
-      welcomeStep3Body: "Eagraíonn Gús Tsús do chuid pointí agus suimíonn sé na scóir. Athraíonn moladh na gé de réir mar a mheánn tú na cúiseanna.",
-      welcomeConclusion: "Is fútsa atá an cinneadh deiridh i gcónaí.",
-      welcomeConclusionBody: "Ní dhéanann Gús Tsús ach cabhrú leat rudaí a fheiceáil níos soiléire.",
+      welcomeStep3Body: "Féach ar an ngé ag meá na gcúiseanna agus faigh amach cén rogha atá chun tosaigh!",
       welcomeStart: "Tosaímis ag roghnú!",
       welcomeRemember: "Ná taispeáin é seo arís",
       howItWorks: "Conas a oibríonn sé",
@@ -858,6 +873,32 @@
     renderBlackjack();
   }
 
+  function rollSlotOption(reel, label) {
+    const previous = reel.lastElementChild?.textContent || reel.textContent;
+    const outgoing = document.createElement("span");
+    const incoming = document.createElement("span");
+    outgoing.className = incoming.className = "slot-option";
+    outgoing.textContent = previous;
+    incoming.textContent = label;
+    outgoing.setAttribute("aria-hidden", "true");
+    reel.replaceChildren(outgoing, incoming);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      reel.replaceChildren(incoming);
+      return;
+    }
+    outgoing.animate(
+      [{ transform: "translateY(0)" }, { transform: "translateY(100%)" }],
+      { duration: 90, easing: "linear", fill: "forwards" }
+    );
+    const animation = incoming.animate(
+      [{ transform: "translateY(-100%)" }, { transform: "translateY(0)" }],
+      { duration: 90, easing: "linear", fill: "forwards" }
+    );
+    animation.onfinish = () => {
+      if (incoming.parentNode === reel) reel.replaceChildren(incoming);
+    };
+  }
+
   function finishSlotSpin(results) {
     const positiveCount = results.filter((side) => side === "positive").length;
     const winner = positiveCount >= 2 ? "positive" : "negative";
@@ -874,7 +915,7 @@
   }
 
   function spinSlot() {
-    if (slotTimer) clearInterval(slotTimer);
+    if (slotTimer) return;
     const labels = optionLabels();
     els.spinSlot.disabled = true;
     els.spinSlot.textContent = t("spinning");
@@ -885,18 +926,31 @@
       reel.classList.remove("winning");
     });
 
+    const results = Array.from({ length: 3 }, () => Math.random() < 0.5 ? "negative" : "positive");
+    const stoppingReels = new Set();
     slotTimer = setInterval(() => {
-      els.slotReels.forEach((reel) => {
-        reel.textContent = Math.random() < 0.5 ? labels.negative : labels.positive;
+      els.slotReels.forEach((reel, index) => {
+        if (!stoppingReels.has(index)) {
+          rollSlotOption(reel, Math.random() < 0.5 ? labels.negative : labels.positive);
+        }
       });
     }, 90);
 
-    window.setTimeout(() => {
-      clearInterval(slotTimer);
-      slotTimer = null;
-      const results = Array.from({ length: 3 }, () => Math.random() < 0.5 ? "negative" : "positive");
-      finishSlotSpin(results);
-    }, 1100);
+    els.slotReels.forEach((reel, index) => {
+      window.setTimeout(() => {
+        stoppingReels.add(index);
+        rollSlotOption(reel, optionLabels()[results[index]]);
+        if (index === els.slotReels.length - 1) clearInterval(slotTimer);
+        window.setTimeout(() => {
+          reel.dataset.resultSide = results[index];
+          reel.textContent = optionLabels()[results[index]];
+          if (index === els.slotReels.length - 1) {
+            slotTimer = null;
+            finishSlotSpin(results);
+          }
+        }, 100);
+      }, 1080 + index * 360);
+    });
   }
 
   function createBlackjackState() {
@@ -2074,7 +2128,6 @@
       target.focus({ preventScroll: true });
     }
     document.getElementById("howItWorksButton").addEventListener("click", openWelcome);
-    document.getElementById("closeWelcome").addEventListener("click", dismissWelcome);
     document.getElementById("welcomeStart").addEventListener("click", dismissWelcome);
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
@@ -2082,7 +2135,7 @@
     });
     dialog.addEventListener("keydown", (event) => {
       if (event.key !== "Tab") return;
-      const first = document.getElementById("closeWelcome");
+      const first = document.getElementById("welcomeTheme");
       if (event.shiftKey && (document.activeElement === first || document.activeElement.id === "welcomeTitle")) {
         event.preventDefault();
         remember.focus();
