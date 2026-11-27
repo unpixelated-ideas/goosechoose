@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "v0.9";
+  const APP_VERSION = "v0.9.1";
   const STORAGE_KEY = "goose-choose-state-v1";
   const LANGUAGE_KEY = "goose-choose-language";
   const THEME_KEY = "goose-choose-theme";
@@ -11,6 +11,21 @@
     ga: "https://forms.gle/6etGaDZZS8YaDP8h6"
   };
   const UPDATE_LOG = [
+    {
+      version: "v0.9.1",
+      date: "2026-11-26",
+      items: {
+        en: [
+          "Updated the welcome popup to reflect modern design standards."
+        ],
+        ko: [
+          "현대적인 디자인 기준을 반영하도록 환영 팝업을 업데이트했습니다."
+        ],
+        ga: [
+          "Nuashonraíodh an phreabfhuinneog fáilte chun caighdeáin dearaidh nua-aimseartha a léiriú."
+        ]
+      }
+    },
     {
       version: "v0.9",
       date: "2026-10-10",
@@ -179,15 +194,15 @@
     en: {
       welcomeLanguageLabel: "Language",
       welcomeAppearanceLabel: "Appearance",
-      welcomeTitle: "Welcome to Goose Choose!",
+      welcomeTitle: "Welcome to Goose Choose",
       welcomeQuestion: "Having trouble making a decision?",
-      welcomeIntro: "Let the goose help you weigh your options! Here's how:",
+      welcomeIntro: "Let the goose help you weigh your options.",
       welcomeStep1: "Ask your question",
       welcomeStep1Body: "Enter a decision you need help making. Choose Yea or Nay, or customize your options.",
       welcomeStep2: "Weigh your considerations",
       welcomeStep2Body: "Add reasons for or against your decision, scoring each from -5 to +5.",
       welcomeStep3: "See where the goose leans",
-      welcomeStep3Body: "Watch the goose weigh your considerations and see which option comes out ahead!",
+      welcomeStep3Body: "See which option comes out ahead based on your considerations.",
       welcomeStart: "Let's Get Choosing!",
       welcomeRemember: "Don't show this again",
       howItWorks: "How It Works",
@@ -300,13 +315,13 @@
       welcomeAppearanceLabel: "화면 모드",
       welcomeTitle: "구스추즈에 오신 걸 환영해요!",
       welcomeQuestion: "결정하기 어려우신가요?",
-      welcomeIntro: "거위와 함께 선택지를 따져 보세요! 이렇게 시작해요:",
+      welcomeIntro: "거위와 함께 선택지를 따져 보세요.",
       welcomeStep1: "질문을 입력하세요",
       welcomeStep1Body: "고민 중인 결정을 입력하세요. 찬성과 반대를 쓰거나 선택지를 직접 정해 보세요.",
       welcomeStep2: "고려 사항에 점수를 매겨 보세요",
       welcomeStep2Body: "결정에 찬성하거나 반대하는 이유를 추가하고, 각각 -5부터 +5까지 점수를 매겨 보세요.",
       welcomeStep3: "거위가 어느 쪽으로 기우는지 보세요",
-      welcomeStep3Body: "거위가 고려 사항을 저울질하는 모습을 보며 어느 쪽이 앞서는지 확인하세요!",
+      welcomeStep3Body: "고려 사항을 바탕으로 어느 쪽이 앞서는지 확인하세요.",
       welcomeStart: "선택을 시작해 볼까요!",
       welcomeRemember: "다시 보지 않기",
       howItWorks: "사용 방법",
@@ -419,13 +434,13 @@
       welcomeAppearanceLabel: "Cuma",
       welcomeTitle: "Fáilte go Gús Tsús!",
       welcomeQuestion: "An bhfuil sé deacair cinneadh a dhéanamh?",
-      welcomeIntro: "Lig don ghé cabhrú leat do roghanna a mheá! Seo mar a oibríonn sé:",
+      welcomeIntro: "Lig don ghé cabhrú leat do roghanna a mheá.",
       welcomeStep1: "Cuir do cheist",
       welcomeStep1Body: "Cuir isteach cinneadh a bhfuil cabhair uait leis. Roghnaigh Yea nó Nay, nó cuir isteach do roghanna féin.",
       welcomeStep2: "Meáigh na cúiseanna",
       welcomeStep2Body: "Cuir cúiseanna ar son nó in aghaidh do chinnidh leis, agus tabhair scór ó -5 go +5 do gach ceann.",
       welcomeStep3: "Féach cén treo a bhfuil an ghé ag claonadh",
-      welcomeStep3Body: "Féach ar an ngé ag meá na gcúiseanna agus faigh amach cén rogha atá chun tosaigh!",
+      welcomeStep3Body: "Féach cén rogha atá chun tosaigh de réir na gcúiseanna a chuir tú isteach.",
       welcomeStart: "Tosaímis ag roghnú!",
       welcomeRemember: "Ná taispeáin é seo arís",
       howItWorks: "Conas a oibríonn sé",

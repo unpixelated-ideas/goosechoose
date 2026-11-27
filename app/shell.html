@@ -304,21 +304,21 @@
       </section>
     </div>
 
-    <dialog class="modal-card welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle" aria-describedby="welcomeIntro">
+    <dialog class="modal-card welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle" aria-describedby="welcomeQuestion welcomeIntro">
       <div class="welcome-toolbar">
         <div class="welcome-settings">
-          <div class="welcome-setting-wrap"><button class="welcome-setting" id="welcomeTheme" type="button" data-i18n-label="welcomeAppearanceLabel" aria-expanded="false" aria-controls="welcomeThemeOptions"><span aria-hidden="true">🌙</span></button>
+          <div class="welcome-setting-wrap"><button class="welcome-setting" id="welcomeTheme" type="button" data-i18n-label="welcomeAppearanceLabel" aria-expanded="false" aria-controls="welcomeThemeOptions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z"/></svg></button>
             <div class="welcome-options" id="welcomeThemeOptions" role="group" data-i18n-label="welcomeAppearanceLabel" hidden>
               <button type="button" data-welcome-theme="light" aria-pressed="false" data-i18n="themeLight">Light</button>
               <button type="button" data-welcome-theme="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
               <button type="button" data-welcome-theme="system" aria-pressed="false" data-i18n="themeSystem">System</button>
             </div>
           </div>
-          <div class="welcome-setting-wrap"><button class="welcome-setting" id="welcomeLanguage" type="button" data-i18n-label="welcomeLanguageLabel" aria-expanded="false" aria-controls="welcomeLanguageOptions"><span aria-hidden="true">🌐</span></button>
+          <div class="welcome-setting-wrap"><button class="welcome-setting" id="welcomeLanguage" type="button" data-i18n-label="welcomeLanguageLabel" aria-expanded="false" aria-controls="welcomeLanguageOptions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg></button>
             <div class="welcome-options" id="welcomeLanguageOptions" role="group" data-i18n-label="welcomeLanguageLabel" hidden>
-              <button type="button" data-welcome-language="en" aria-pressed="false">English</button>
-              <button type="button" data-welcome-language="ko" aria-pressed="false">한국어</button>
-              <button type="button" data-welcome-language="ga" aria-pressed="false">Gaeilge</button>
+              <button type="button" data-welcome-language="en" lang="en" aria-pressed="false">English</button>
+              <button type="button" data-welcome-language="ko" lang="ko" aria-pressed="false">한국어</button>
+              <button type="button" data-welcome-language="ga" lang="ga" aria-pressed="false">Gaeilge</button>
             </div>
           </div>
         </div>
@@ -326,16 +326,15 @@
       <div class="welcome-content">
         <div class="welcome-heading">
           <img class="welcome-goose" src="assets/goose-question.png" alt="">
-          <h2 id="welcomeTitle" tabindex="-1" data-i18n="welcomeTitle">Welcome to Goose Choose!</h2>
+          <h2 id="welcomeTitle" tabindex="-1" data-i18n="welcomeTitle">Welcome to Goose Choose</h2>
         </div>
-        <p class="welcome-question" data-i18n="welcomeQuestion"></p>
-        <p id="welcomeIntro" data-i18n="welcomeIntro"></p>
+        <p class="welcome-intro"><span id="welcomeQuestion" data-i18n="welcomeQuestion"></span> <span id="welcomeIntro" data-i18n="welcomeIntro"></span></p>
         <ol class="welcome-steps">
-          <li><span class="welcome-number" aria-hidden="true">1</span><div><h3 data-i18n="welcomeStep1"></h3><p data-i18n="welcomeStep1Body"></p></div></li>
-          <li><span class="welcome-number" aria-hidden="true">2</span><div><h3 data-i18n="welcomeStep2"></h3><p data-i18n="welcomeStep2Body"></p></div></li>
-          <li><span class="welcome-number" aria-hidden="true">3</span><div><h3 data-i18n="welcomeStep3"></h3><p data-i18n="welcomeStep3Body"></p></div></li>
+          <li><span class="welcome-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8a2.8 2.8 0 0 0-4-4ZM14 6l4 4"/></svg></span><div><h3 data-i18n="welcomeStep1"></h3><p data-i18n="welcomeStep1Body"></p></div></li>
+          <li><span class="welcome-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-5 1h10M4 6h16M5 6l-3 7h6Zm14 0-3 7h6Z"/></svg></span><div><h3 data-i18n="welcomeStep2"></h3><p data-i18n="welcomeStep2Body"></p></div></li>
+          <li><span class="welcome-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3" height="7" rx=".5"/><rect x="10.5" y="9" width="3" height="11" rx=".5"/><rect x="17" y="4" width="3" height="16" rx=".5"/></svg></span><div><h3 data-i18n="welcomeStep3"></h3><p data-i18n="welcomeStep3Body"></p></div></li>
         </ol>
-        <button class="primary-button" id="welcomeStart" type="button" data-i18n="welcomeStart">Let's Get Choosing!</button>
+        <button class="primary-button" id="welcomeStart" type="button"><span data-i18n="welcomeStart">Let's Get Choosing!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
         <label class="welcome-preference"><input id="welcomeRemember" type="checkbox"><span data-i18n="welcomeRemember">Don't show this again</span></label>
       </div>
     </dialog>

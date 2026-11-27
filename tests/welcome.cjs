@@ -44,7 +44,7 @@ const assert = require('node:assert/strict');
       assert(await open());
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.equal(await page.locator('#welcomeTitle').innerText(), {
-        en: 'Welcome to Goose Choose!', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!'
+        en: 'Welcome to Goose Choose', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!'
       }[lang]);
       assert.equal(await page.locator('#closeWelcome').count(), 0);
       for (const theme of ['light', 'dark', 'system']) {
