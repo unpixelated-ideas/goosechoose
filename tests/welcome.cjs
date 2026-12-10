@@ -53,13 +53,13 @@ const assert = require('node:assert/strict');
     assert(await newSession.locator('#welcomeDialog').evaluate(d => d.open));
     await newSession.close();
     await page.locator('#howItWorksButton').click();
-    for (const lang of ['en', 'ko', 'ga', 'jje']) {
+    for (const lang of ['en', 'es', 'ko', 'ga', 'jje']) {
       await page.locator('#welcomeLanguage').click();
       await page.locator(`[data-welcome-language="${lang}"]`).click();
       assert(await open());
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.equal(await page.locator('#welcomeTitle').innerText(), {
-        en: 'Welcome to Goose Choose', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!', jje: 'ᄒᆞᆫ저 옵서예'
+        en: 'Welcome to Goose Choose', es: 'Te damos la bienvenida a Goose Choose', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!', jje: 'ᄒᆞᆫ저 옵서예'
       }[lang]);
       assert.equal(await page.locator('#closeWelcome').count(), 0);
       for (const theme of ['light', 'dark', 'system']) {

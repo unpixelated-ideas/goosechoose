@@ -11,14 +11,14 @@ root, then open `http://localhost:8765/`.
 
 ## Language routes and previews
 
-`/` opens English, `/ko/` Korean, `/ga/` Irish, and `/jje/` Jeju (제주어). The URL takes precedence
+`/` opens English, `/es/` Spanish, `/ko/` Korean, `/ga/` Irish, and `/jje/` Jeju (제주어). The URL takes precedence
 over previously saved language preferences. The selector updates browser history
 without reloading; Back/Forward and Markdown imports keep the language in sync.
 The legacy `/app/index.html` entry still works and normalizes to `/` when hosted.
 
 All entries load the same `app/shell.js`, `app/app.js`, stylesheet, and assets.
 Edit the interface in `app/shell.html` and preview names/descriptions in
-`app/locales.json`. Edit Jeju interface copy in `app/translations/jje.json`, then run:
+`app/locales.json`. Edit Spanish and Jeju translations in `app/translations/`, then run:
 
 ```sh
 python3 scripts/build-pages.py
@@ -45,6 +45,6 @@ and [third-party notices](THIRD_PARTY_NOTICES.md).
 - Score considerations from strongly nay to strongly yea
 - Use the default yea/nay framing or custom decision labels
 - Break ties with Slots or a two-option blackjack chooser with wildcard jokers
-- Switch between English, Korean, Irish, and Jeju
+- Switch between English, Spanish, Korean, Irish, and Jeju
 - Export and reload a decision as Markdown
 - Use light, dark, or system theme

@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     const image = await page.request.get(base + '/previewimage.png');
     assert.equal(image.status(), 200);
     assert(image.headers()['content-type'].startsWith('image/png'));
-    await page.goto(base + '/'); // Prior Irish selection must not override English.
+    await page.goto(base + '/'); // Prior language selection must not override English.
     assert.equal(await page.locator('#languagePicker').inputValue(), 'en');
     await page.locator('#decisionInput').fill('Take the train?');
     await page.locator('#newPointText').fill('Less traffic');
@@ -55,6 +55,13 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#decisionInput').inputValue(), 'Take the train?');
     assert.equal(await page.locator('#totalScore').innerText(), '+3');
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    await page.locator('#languagePicker').selectOption('es');
+    assert.equal(new URL(page.url()).pathname, '/es/');
+    assert.equal(await page.locator('#decisionInput').inputValue(), 'Take the train?');
+    assert.equal(await page.locator('[data-i18n="addPointButton"]').innerText(), 'Añadir argumento');
+    await page.locator('.site-footer a[href="#privacy"]').click();
+    assert.equal(await page.locator('#privacy-heading').innerText(), 'Política de privacidad');
+    assert.equal(await page.locator('#privacyContent h2').first().innerText(), 'Información que introduces');
     await page.goto(base + '/ko/?test=1#privacy');
     assert(await page.locator('#privacyView').isVisible());
     await page.locator('#languagePicker').selectOption('ga');

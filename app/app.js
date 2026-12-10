@@ -19,13 +19,13 @@
       date: "2026-12-09",
       items: {
         en: [
-          "Expanded language support to include Jeju, a member of the Koreanic language family."
+          "Expanded language support to include Spanish and Jeju, a member of the Koreanic language family."
         ],
         ko: [
-          "한국어족에 속하는 제주어를 포함하도록 언어 지원을 확대했습니다."
+          "스페인어와 한국어족에 속하는 제주어를 포함하도록 언어 지원을 확대했습니다."
         ],
         ga: [
-          "Leathnaíodh an tacaíocht teanga chun an tSeisúis, teanga de chuid fhine teangacha na Cóiré, a chur san áireamh."
+          "Leathnaíodh an tacaíocht teanga chun an Spáinnis agus an tSeisúis, teanga de chuid fhine teangacha na Cóiré, a chur san áireamh."
         ]
       }
     },

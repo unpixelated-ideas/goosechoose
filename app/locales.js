@@ -6,6 +6,13 @@ window.GooseChooseLocales = {
     "path": "",
     "formatLocale": "en-US"
   },
+  "es": {
+    "title": "Goose Choose",
+    "description": "Una forma sencilla de sopesar tus opciones y tomar una decisión.",
+    "path": "es/",
+    "formatLocale": "es",
+    "noscript": "Activa JavaScript para usar Goose Choose."
+  },
   "ko": {
     "title": "구스추스",
     "description": "선택지를 비교하고 결정을 내리는 간단한 방법.",
@@ -30,6 +37,338 @@ window.GooseChooseLocales = {
   }
 };
 window.GooseChooseTranslations = {
+  "es": {
+    "strings": {
+      "languagePickerLabel": "Idioma",
+      "appearancePickerLabel": "Apariencia",
+      "brandHome": "Inicio de Goose Choose",
+      "appActions": "Acciones de la aplicación",
+      "themeOptions": "Opciones de apariencia",
+      "decisionRegion": "Decisión",
+      "decisionOptions": "Opciones de la decisión",
+      "decisionPoints": "Argumentos de la decisión",
+      "neutralRegion": "Argumentos neutrales",
+      "scoreScale": "Escala de −5 (muy en contra) a +5 (muy a favor)",
+      "decisionSpectrum": "Escala de la decisión",
+      "randomTools": "Herramientas para decidir al azar",
+      "rankPickerLabel": "Valor de la carta",
+      "suitPickerLabel": "Palo de la carta",
+      "close": "Cerrar",
+      "firstOptionLabel": "Primera opción",
+      "secondOptionLabel": "Segunda opción",
+      "pointDescriptionLabel": "Descripción del argumento",
+      "pointScoreLabel": "Puntuación del argumento",
+      "customPoints": "Argumentos a favor de «{side}»",
+      "customStrong": "Muy a favor de «{side}»",
+      "customDefinite": "Sin duda: «{side}»",
+      "customSlight": "Ligeramente a favor de «{side}»",
+      "slightNay": "Ligeramente en contra",
+      "slightYay": "Ligeramente a favor",
+      "emptyExport": "Ninguno",
+      "suitSpades": "Picas",
+      "suitHearts": "Corazones",
+      "suitDiamonds": "Diamantes",
+      "suitClubs": "Tréboles",
+      "welcomeLanguageLabel": "Idioma",
+      "welcomeAppearanceLabel": "Apariencia",
+      "welcomeTitle": "Te damos la bienvenida a Goose Choose",
+      "welcomeQuestion": "¿Te cuesta tomar una decisión?",
+      "welcomeIntro": "Deja que el ganso te ayude a sopesar tus opciones.",
+      "welcomeStep1": "Plantea tu pregunta",
+      "welcomeStep1Body": "Escribe qué necesitas decidir. Puedes usar «Sí» y «No» o definir tus propias opciones.",
+      "welcomeStep2": "Sopesa tus argumentos",
+      "welcomeStep2Body": "Añade razones a favor o en contra y asigna a cada una una puntuación de −5 a +5.",
+      "welcomeStep3": "Mira por qué opción se inclina el ganso",
+      "welcomeStep3Body": "Descubre qué opción obtiene la mejor puntuación según tus argumentos.",
+      "welcomeStart": "¡Empecemos!",
+      "welcomeRemember": "No volver a mostrar",
+      "howItWorks": "Cómo funciona",
+      "welcomeClose": "Cerrar la bienvenida",
+      "addPointButton": "Añadir argumento",
+      "addPointHeading": "Añade un argumento",
+      "addPointHelp": "Escribe un argumento y elige su puntuación. Goose Choose lo colocará en la columna correspondiente.",
+      "balancedHint": "Por ahora, los argumentos se equilibran.",
+      "chooseScore": "Elige una puntuación",
+      "chooseScoreValidation": "Elige una puntuación.",
+      "clearAll": "Borrar todo",
+      "comingSoon": "Próximamente",
+      "confirmClear": "¿Quieres borrar esta decisión y todos sus argumentos?",
+      "cancel": "Cancelar",
+      "decisionHelp": "Plantea una pregunta que puedas responder con un sí o un no.",
+      "decisionLabel": "Decisión",
+      "decisionPlaceholder": "Empieza a escribir…",
+      "decisionPrompt": "¿Qué debería elegir el ganso?",
+      "customNegativePlaceholder": "Opción 1",
+      "customPositivePlaceholder": "Opción 2",
+      "customDecisionHelp": "Elige entre «{negative}» y «{positive}».",
+      "customScoringHelp": "Puntúa cada argumento de −5 (muy a favor de «{negative}») a +5 (muy a favor de «{positive}»).",
+      "definitelyNay": "Sin duda, no",
+      "definitelyYay": "Sin duda, sí",
+      "dragToReorder": "Arrastra para cambiar el orden",
+      "exportMarkdown": "Exportar Markdown",
+      "exportEmptyDecision": "Escribe una decisión antes de exportarla.",
+      "exportTitle": "Decisión de {appName}",
+      "feedback": "Enviar comentarios",
+      "loadMarkdown": "Cargar Markdown",
+      "loadMarkdownInvalid": "Este archivo Markdown no contiene una decisión guardada de Goose Choose.",
+      "loadMarkdownReady": "Decisión cargada",
+      "legalLastUpdated": "Última actualización: 29 de agosto de 2026",
+      "leaningHint": "Según la puntuación actual: {direction}.",
+      "moveDown": "Bajar argumento",
+      "moveUp": "Subir argumento",
+      "modeCustom": "Personalizado",
+      "modeDefault": "Sí y no",
+      "nay": "No",
+      "nayArrow": "← No",
+      "nayHelp": "Razones por las que podría ser una mala idea.",
+      "nayPoints": "Argumentos en contra",
+      "neutral": "Neutral",
+      "neutralHelp": "Hechos o razones que no favorecen ninguna opción.",
+      "neutralPoints": "Argumentos neutrales",
+      "noScoreHint": "Añade argumentos para ayudar al ganso a elegir.",
+      "pointDescription": "Descripción del argumento",
+      "pointPlaceholder": "Escribe un argumento",
+      "pointScore": "Puntuación del argumento",
+      "privacy": "Política de privacidad",
+      "range": "Intervalo: de {min} a {max}",
+      "removePoint": "Eliminar argumento",
+      "resultLabelExport": "Resultado",
+      "resultHeading": "El ganso se inclina…",
+      "scoreFor": "Puntuación de «{point}»",
+      "scoringHeading": "Guía de puntuación",
+      "scoringHelp": "Puntúa cada argumento de −5 (muy en contra) a +5 (muy a favor).",
+      "stronglyNay": "Muy en contra",
+      "stronglyYay": "Muy a favor",
+      "backToDecision": "Volver a la decisión",
+      "applyJoker": "Confirmar comodín",
+      "blackjack": "Blackjack",
+      "blackjackBust": "«{player}» se ha pasado de 21. El ganso sugiere «{winner}».",
+      "blackjackFinalTie": "Ambas opciones empataron con {score} puntos. Reparte de nuevo para desempatar.",
+      "blackjackHelp": "Las cartas de ambas opciones están a la vista. Pide otra carta o plántate. Gana la mano que más se acerque a 21 sin pasarse.",
+      "blackjackHeading": "Gana quien más se acerque a 21",
+      "blackjackReady": "Reparte las cartas para empezar.",
+      "blackjackStayed": "«{player}» se plantó con {score} puntos.",
+      "blackjackTieFirst": "Ambas opciones están igual de cerca de 21. «{player}» juega primero por el orden de los palos: picas, corazones, diamantes y tréboles.",
+      "blackjackTurn": "Turno de «{player}».",
+      "blackjackWin": "«{winner}» se acercó más a 21. El ganso sugiere «{winner}».",
+      "dealRound": "Repartir cartas",
+      "hit": "Pedir carta",
+      "chooseJokerHelp": "A «{player}» le ha tocado un comodín. Elige qué carta representará indicando su número o figura y su palo.",
+      "chooseJokerTitle": "Elige la carta del comodín",
+      "randomEyebrow": "Elección al azar",
+      "randomHeading": "¿Todavía tienes dudas?",
+      "randomSubtitle": "Deja que el ganso resuelva el empate con un poco de azar.",
+      "slotHelp": "El ganso sugiere la opción que salga más veces.",
+      "slotHeading": "Gira los tres rodillos",
+      "joker": "Comodín",
+      "rank": "Valor",
+      "slotSuggestionLabel": "El ganso sugiere «{winner}».",
+      "slotMachine": "Tragamonedas",
+      "slots": "Tragamonedas",
+      "slotReady": "Pulsa «Girar» para empezar.",
+      "slotResult": "El ganso sugiere «{winner}».",
+      "suit": "Palo",
+      "spinAgain": "Volver a girar",
+      "spinSlot": "Girar",
+      "spinning": "Girando…",
+      "stay": "Plantarse",
+      "stillUndecided": "¿Todavía tienes dudas?",
+      "terms": "Términos del servicio",
+      "themeDark": "Oscuro",
+      "themeLight": "Claro",
+      "themeSystem": "Sistema",
+      "totalScore": "Puntuación total",
+      "updateLog": "Historial de cambios",
+      "versionLabel": "Versión",
+      "yay": "Sí",
+      "yayArrow": "Sí →",
+      "yayHelp": "Razones por las que podría ser una buena idea.",
+      "yayPoints": "Argumentos a favor",
+      "lockedNotice": "Escribe una decisión arriba para empezar a añadir argumentos."
+    },
+    "legal": {
+      "privacy": [
+        {
+          "heading": "",
+          "paragraphs": [
+            "Goose Choose está diseñado para ser sencillo y respetar tu privacidad. No requiere una cuenta y no recopila, almacena, vende ni comparte de forma intencionada información personal de sus usuarios."
+          ]
+        },
+        {
+          "heading": "Información que introduces",
+          "paragraphs": [
+            "La información que introduces en Goose Choose, incluidas las decisiones, opciones, argumentos, puntuaciones y demás contenidos, se utiliza únicamente para que la aplicación funcione.",
+            "Goose Choose no transmite ni almacena intencionadamente esta información en sus propios servidores.",
+            "Si descargas un archivo de Goose Choose, se guarda en tu dispositivo. Si después subes un archivo, Goose Choose procesa su contenido para restaurar o utilizar la información que contiene. Goose Choose no conserva intencionadamente los archivos subidos una vez procesados.",
+            "Tú eres responsable de la información que decidas introducir o subir. Evita introducir información sensible o confidencial que no quieras que quede expuesta si se produce un problema de seguridad en el navegador, el dispositivo, el proveedor de alojamiento u otro componente técnico."
+          ]
+        },
+        {
+          "heading": "Cookies y seguimiento",
+          "paragraphs": [
+            "Goose Choose no utiliza intencionadamente cookies, rastreadores publicitarios, servicios de análisis ni tecnologías similares para hacer un seguimiento de sus usuarios."
+          ]
+        },
+        {
+          "heading": "Alojamiento y terceros",
+          "paragraphs": [
+            "Goose Choose puede utilizar servicios de terceros para alojar o servir el sitio web. Cuando accedes a Goose Choose, estos servicios pueden recopilar o procesar información técnica, como direcciones IP, datos del navegador o dispositivo e información asociada a las solicitudes que reciben sus sistemas.",
+            "El proveedor externo correspondiente realiza ese tratamiento fuera del control directo de Goose Choose. Cada proveedor trata la información de acuerdo con sus propias políticas y prácticas de privacidad."
+          ]
+        },
+        {
+          "heading": "Enlaces externos",
+          "paragraphs": [
+            "Goose Choose puede contener enlaces a sitios web o servicios de terceros. Goose Choose no se responsabiliza de las prácticas de privacidad, la seguridad ni el contenido de esos servicios."
+          ]
+        },
+        {
+          "heading": "Privacidad de menores",
+          "paragraphs": [
+            "Goose Choose no recopila a sabiendas información personal de menores ni de otros usuarios."
+          ]
+        },
+        {
+          "heading": "Cambios en esta política",
+          "paragraphs": [
+            "Esta Política de privacidad puede actualizarse para reflejar cambios en Goose Choose, su alojamiento o las prácticas aplicables. La fecha que figura al principio de esta página indica cuándo se actualizó por última vez."
+          ]
+        },
+        {
+          "heading": "Contacto",
+          "paragraphs": [
+            "Si tienes preguntas sobre esta Política de privacidad, puedes contactar con el proyecto Goose Choose a través de los datos de contacto que figuran en su sitio web."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "heading": "",
+          "paragraphs": [
+            "Al usar Goose Choose, aceptas estos Términos del servicio. Si no estás de acuerdo con ellos, no uses Goose Choose."
+          ]
+        },
+        {
+          "heading": "Acerca de Goose Choose",
+          "paragraphs": [
+            "Goose Choose es una herramienta gratuita que te ayuda a organizar y evaluar tus argumentos al tomar decisiones.",
+            "Goose Choose se ofrece como herramienta de uso general, personal e informativo. No toma decisiones por ti y sus resultados no deben considerarse asesoramiento profesional ni sustituir tu propio criterio."
+          ]
+        },
+        {
+          "heading": "Asesoramiento profesional",
+          "paragraphs": [
+            "Goose Choose no ofrece asesoramiento jurídico, médico, financiero, de inversión, de salud mental, de seguridad ni de ningún otro ámbito profesional.",
+            "Consulta a un profesional debidamente cualificado cuando debas tomar decisiones que requieran conocimientos especializados."
+          ]
+        },
+        {
+          "heading": "Responsabilidad por tus decisiones",
+          "paragraphs": [
+            "Las puntuaciones, recomendaciones, resultados y demás datos que genera Goose Choose dependen de la información y las preferencias que proporciona el usuario.",
+            "Solo tú eres responsable de evaluar esos resultados y de las decisiones o acciones que tomes a partir de ellos. Goose Choose y su creador no se responsabilizan de las pérdidas, daños, lesiones, gastos u otras consecuencias de las decisiones tomadas mediante el servicio."
+          ]
+        },
+        {
+          "heading": "Contenido del usuario",
+          "paragraphs": [
+            "Tú eres responsable de toda la información y el contenido que introduzcas o subas a Goose Choose.",
+            "No uses Goose Choose para introducir, subir ni procesar contenido que no tengas derecho a usar o que infrinja la legislación aplicable."
+          ]
+        },
+        {
+          "heading": "Disponibilidad y cambios",
+          "paragraphs": [
+            "Goose Choose se ofrece de forma gratuita y puede modificarse, actualizarse, suspenderse o interrumpirse en cualquier momento y sin previo aviso.",
+            "No se garantiza que Goose Choose esté siempre disponible, funcione sin errores, mantenga la compatibilidad con archivos descargados anteriormente o siga ofreciendo una función determinada."
+          ]
+        },
+        {
+          "heading": "Exclusión de garantías",
+          "paragraphs": [
+            "En la máxima medida permitida por la legislación aplicable, Goose Choose se ofrece «tal cual» y «según disponibilidad», sin garantías de ningún tipo, expresas ni implícitas.",
+            "No se garantiza la exactitud, fiabilidad, disponibilidad, seguridad ni idoneidad para un fin determinado de Goose Choose o de sus resultados."
+          ]
+        },
+        {
+          "heading": "Limitación de responsabilidad",
+          "paragraphs": [
+            "En la máxima medida permitida por la legislación aplicable, Goose Choose y su creador no responderán por daños directos, indirectos, incidentales, consecuentes, especiales, ejemplares ni de otro tipo que se deriven del uso de Goose Choose, de la imposibilidad de usarlo o de la confianza depositada en él, o que estén relacionados con ello."
+          ]
+        },
+        {
+          "heading": "Servicios de terceros",
+          "paragraphs": [
+            "Goose Choose puede utilizar servicios de terceros o incluir enlaces a ellos. Goose Choose no controla ni se responsabiliza de la disponibilidad, seguridad, contenido, políticas o prácticas de esos servicios."
+          ]
+        },
+        {
+          "heading": "Cambios en estos términos",
+          "paragraphs": [
+            "Estos Términos del servicio pueden actualizarse periódicamente. La fecha que aparece al principio de esta página indica cuándo se actualizaron por última vez. Si sigues usando Goose Choose después de una actualización, aceptas los términos revisados."
+          ]
+        },
+        {
+          "heading": "Legislación aplicable",
+          "paragraphs": [
+            "Estos términos se rigen por las leyes aplicables en la jurisdicción donde reside el creador de Goose Choose, sin tener en cuenta las normas sobre conflictos de leyes, salvo que la legislación aplicable disponga lo contrario."
+          ]
+        },
+        {
+          "heading": "Contacto",
+          "paragraphs": [
+            "Si tienes preguntas sobre estos Términos del servicio, puedes contactar con el proyecto Goose Choose a través de los datos de contacto que figuran en su sitio web."
+          ]
+        }
+      ]
+    },
+    "updates": {
+      "v0.9.2": [
+        "Se amplió la compatibilidad de idiomas para incluir el español y el jeju, una lengua de la familia coreánica."
+      ],
+      "v0.9.1": [
+        "Se renovó el diseño de la ventana de bienvenida."
+      ],
+      "v0.9": [
+        "Se mejoró la animación de los rodillos de la tragamonedas.",
+        "Se corrigieron los problemas que impedían que el icono del sitio se mostrara correctamente.",
+        "Se mejoró la legibilidad de la ventana de bienvenida."
+      ],
+      "v0.8": [
+        "Se añadió una ventana de bienvenida para presentar Goose Choose y explicar cómo funciona la herramienta de decisión.",
+        "Se corrigió un error que impedía desplazarse por el historial de cambios.",
+        "Se corrigió la numeración de versiones anteriores para reflejar el historial de lanzamientos."
+      ],
+      "v0.7": [
+        "Se corrigió un error que mostraba de forma incoherente las opciones personalizadas en el menú desplegable al añadir argumentos."
+      ],
+      "v0.6": [
+        "Se optimizaron las vistas previas de enlaces para compartirlos en iMessage, Discord y otras plataformas compatibles."
+      ],
+      "v0.5": [
+        "Se añadió una encuesta para recoger sugerencias y mejorar la experiencia."
+      ],
+      "v0.4": [
+        "Se añadió una página para decidir al azar con una tragamonedas y un juego de blackjack con comodines.",
+        "Se corrigió un problema visual en el encabezado en teléfonos y tabletas.",
+        "Se añadieron páginas para la Política de privacidad y los Términos del servicio."
+      ],
+      "v0.3": [
+        "**Apariencia:** Se añadieron los modos claro, oscuro y del sistema.",
+        "**Cargar Markdown:** Se añadió la opción de retomar decisiones a partir de un archivo Markdown guardado.",
+        "**Opciones personalizadas:** Se añadió la posibilidad de reemplazar «Sí» y «No» por tus propias opciones.",
+        "Se corrigieron incoherencias en la denominación en irlandés.",
+        "Se añadió el historial de cambios para registrar funciones, mejoras y correcciones.",
+        "Se corrigieron incoherencias en la interfaz de teléfonos y tabletas."
+      ],
+      "v0.2": [
+        "Se lanzó la primera versión funcional, con decisiones de sí o no.",
+        "Se establecieron las funciones principales y la interfaz.",
+        "La aplicación se lanzó en inglés como idioma predeterminado, con traducciones al coreano y al irlandés.",
+        "Se añadió la descarga de archivos Markdown para guardar los detalles de una decisión y conservar el progreso."
+      ]
+    }
+  },
   "jje": {
     "strings": {
       "welcomeLanguageLabel": "말",
@@ -318,6 +657,9 @@ window.GooseChooseTranslations = {
     "updates": {
       "v0.9.1": [
         "첫 안내 창 모양을 새롭게 고쳣수다."
+      ],
+      "v0.9.2": [
+        "스페인어광 한국어족에 속ᄒᆞ는 제주어를 쓸 수 잇게 ᄒᆞ엿수다."
       ],
       "v0.9": [
         "슬롯 바퀴 움직임을 다듬엇수다.",
