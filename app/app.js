@@ -1,16 +1,34 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "v0.9.1";
+  const APP_VERSION = "v0.9.2";
   const STORAGE_KEY = "goose-choose-state-v1";
   const LANGUAGE_KEY = "goose-choose-language";
+  const JEJU_NOTICE_KEY = "goose-choose-jeju-notice-dismissed";
   const THEME_KEY = "goose-choose-theme";
   const FEEDBACK_URLS = {
     en: "https://forms.gle/shXHUqVE7TuhTRiY6",
     ko: "https://forms.gle/i6EoM8g2rrDAgMpXA",
     ga: "https://forms.gle/6etGaDZZS8YaDP8h6"
   };
+  const localeData = window.GooseChooseLocales;
+  const supplementalTranslations = window.GooseChooseTranslations;
   const UPDATE_LOG = [
+    {
+      version: "v0.9.2",
+      date: "2026-12-09",
+      items: {
+        en: [
+          "Expanded language support to include Jeju, a member of the Koreanic language family."
+        ],
+        ko: [
+          "한국어족에 속하는 제주어를 포함하도록 언어 지원을 확대했습니다."
+        ],
+        ga: [
+          "Leathnaíodh an tacaíocht teanga chun an tSeisúis, teanga de chuid fhine teangacha na Cóiré, a chur san áireamh."
+        ]
+      }
+    },
     {
       version: "v0.9.1",
       date: "2026-11-26",
@@ -192,6 +210,36 @@
 
   const translations = {
     en: {
+      languagePickerLabel: "Language",
+      appearancePickerLabel: "Appearance",
+      brandHome: "Goose Choose home",
+      appActions: "App actions",
+      themeOptions: "Theme options",
+      decisionRegion: "Decision",
+      decisionOptions: "Decision options",
+      decisionPoints: "Decision points",
+      neutralRegion: "Neutral points",
+      scoreScale: "Scale from -5 strongly nay to +5 strongly yea",
+      decisionSpectrum: "Decision spectrum",
+      randomTools: "Random chooser tools",
+      rankPickerLabel: "Rank",
+      suitPickerLabel: "Suit",
+      close: "Close",
+      firstOptionLabel: "First option",
+      secondOptionLabel: "Second option",
+      pointDescriptionLabel: "Point description",
+      pointScoreLabel: "Point score",
+      customPoints: "{side} points",
+      customStrong: "Strongly {side}",
+      customDefinite: "Definitely {side}",
+      customSlight: "Slightly {side}",
+      slightNay: "Slightly Nay",
+      slightYay: "Slightly Yea",
+      emptyExport: "None",
+      suitSpades: "Spades",
+      suitHearts: "Hearts",
+      suitDiamonds: "Diamonds",
+      suitClubs: "Clubs",
       welcomeLanguageLabel: "Language",
       welcomeAppearanceLabel: "Appearance",
       welcomeTitle: "Welcome to Goose Choose",
@@ -211,7 +259,6 @@
       addPointButton: "Add point",
       addPointHeading: "Add a point",
       addPointHelp: "Write one consideration, choose its score, and Goose Choose will place it in the right column.",
-      appName: window.GooseChooseLocales.en.title,
       balancedHint: "The considerations are balancing each other for now.",
       chooseScore: "Choose score",
       clearAll: "Clear all",
@@ -311,6 +358,8 @@
       lockedNotice: "Enter a decision above to start adding points."
     },
     ko: {
+      slightNay: "약간 반대",
+      slightYay: "약간 찬성",
       welcomeLanguageLabel: "언어",
       welcomeAppearanceLabel: "화면 모드",
       welcomeTitle: "구스추즈에 오신 걸 환영해요!",
@@ -330,7 +379,6 @@
       addPointButton: "포인트 추가",
       addPointHeading: "포인트 추가",
       addPointHelp: "고려할 내용을 하나 적고 점수를 고르면 구스추즈가 알맞은 칸에 넣어줍니다.",
-      appName: window.GooseChooseLocales.ko.title,
       balancedHint: "현재 고려 사항들이 서로 균형을 이루고 있어요.",
       chooseScore: "점수 선택",
       clearAll: "모두 지우기",
@@ -449,7 +497,6 @@
       addPointButton: "Cuir pointe leis",
       addPointHeading: "Cuir pointe leis",
       addPointHelp: "Scríobh cúis amháin, roghnaigh a scór, agus cuirfidh Gús Tsús sa cholún ceart í.",
-      appName: window.GooseChooseLocales.ga.title,
       balancedHint: "Tá na cúiseanna ag cothromú a chéile faoi láthair.",
       chooseScore: "Roghnaigh scór",
       clearAll: "Glan gach rud",
@@ -640,7 +687,10 @@
   };
 
   let currentLanguage = window.GooseChooseRoutes.language();
-  if (!translations[currentLanguage]) currentLanguage = "en";
+  let jejuNoticeDismissed = false;
+  try {
+    jejuNoticeDismissed = sessionStorage.getItem(JEJU_NOTICE_KEY) === "true";
+  } catch { /* The notice can still be dismissed on the current page. */ }
   let currentTheme = localStorage.getItem(THEME_KEY) || "system";
   if (!["light", "dark", "system"].includes(currentTheme)) currentTheme = "system";
   const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -724,8 +774,8 @@
   let blackjackState = createBlackjackState();
 
   function t(key, replacements = {}) {
-    const dictionary = translations[currentLanguage] || translations.en;
-    let value = dictionary[key] || translations.en[key] || key;
+    const dictionary = supplementalTranslations[currentLanguage]?.strings || translations[currentLanguage] || translations.en;
+    let value = key === "appName" ? localeData[currentLanguage].title : dictionary[key] || translations.en[key] || key;
     for (const [name, replacement] of Object.entries(replacements)) {
       value = value.split(`{${name}}`).join(replacement);
     }
@@ -733,9 +783,7 @@
   }
 
   function currentLocale() {
-    if (currentLanguage === "ko") return "ko-KR";
-    if (currentLanguage === "ga") return "ga-IE";
-    return "en-US";
+    return localeData[currentLanguage].formatLocale;
   }
 
   function isCustomMode() {
@@ -752,24 +800,23 @@
   }
 
   function sidePointsLabel(side) {
-    if (isCustomMode()) return `${sideLabel(side)} points`;
+    if (isCustomMode()) return t("customPoints", { side: sideLabel(side) });
     return side === "negative" ? t("nayPoints") : t("yayPoints");
   }
 
   function strongSideLabel(side) {
-    if (isCustomMode()) return `Strongly ${sideLabel(side)}`;
+    if (isCustomMode()) return t("customStrong", { side: sideLabel(side) });
     return side === "negative" ? t("stronglyNay") : t("stronglyYay");
   }
 
   function definiteSideLabel(side) {
-    if (isCustomMode()) return `Definitely ${sideLabel(side)}`;
+    if (isCustomMode()) return t("customDefinite", { side: sideLabel(side) });
     return side === "negative" ? t("definitelyNay") : t("definitelyYay");
   }
 
   function slightSideLabel(side) {
-    if (isCustomMode()) return `Slightly ${sideLabel(side)}`;
-    if (currentLanguage === "ko") return side === "negative" ? "약간 반대" : "약간 찬성";
-    return side === "negative" ? "Slightly Nay" : "Slightly Yea";
+    if (isCustomMode()) return t("customSlight", { side: sideLabel(side) });
+    return t(side === "negative" ? "slightNay" : "slightYay");
   }
 
   function clamp(value, min, max) {
@@ -828,7 +875,8 @@
   }
 
   function renderLegalPage(pageName) {
-    const content = LEGAL_PAGES[pageName]?.[currentLanguage] || LEGAL_PAGES[pageName]?.en;
+    const content = supplementalTranslations[currentLanguage]?.legal?.[pageName]
+      || LEGAL_PAGES[pageName]?.[currentLanguage] || LEGAL_PAGES[pageName]?.en;
     const container = pageName === "privacy" ? els.privacyContent : els.termsContent;
     if (!content || !container) return;
 
@@ -1082,7 +1130,7 @@
     suits.forEach((suit) => {
       const option = document.createElement("option");
       option.value = suit.name;
-      option.textContent = `${suit.symbol} ${suit.name}`;
+      option.textContent = `${suit.symbol} ${t("suit" + suit.name)}`;
       if (suit.name === "Hearts" || suit.name === "Diamonds") option.className = "red-suit-option";
       els.jokerSuitSelect.append(option);
     });
@@ -1400,8 +1448,35 @@
 
   function applyLanguage() {
     window.GooseChooseRoutes.sync(currentLanguage);
-    document.documentElement.lang = currentLanguage === "ko" ? "ko" : currentLanguage === "ga" ? "ga" : "en";
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = localeData[currentLanguage].direction || "ltr";
     document.title = t("appName");
+    document.querySelectorAll("[data-jeju-font-notice]").forEach((notice) => {
+      notice.hidden = currentLanguage !== "jje" || jejuNoticeDismissed;
+      if (notice.hidden || notice.childElementCount) return;
+      for (const [language, message] of Object.entries(supplementalTranslations.jje.fontNotice)) {
+        const line = document.createElement("p");
+        line.lang = language;
+        line.textContent = message;
+        notice.append(line);
+      }
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "jeju-notice-close";
+      close.setAttribute("aria-label", t("close"));
+      close.textContent = "×";
+      close.addEventListener("click", () => {
+        jejuNoticeDismissed = true;
+        try {
+          sessionStorage.setItem(JEJU_NOTICE_KEY, "true");
+        } catch { /* The notice remains dismissed on the current page. */ }
+        document.querySelectorAll("[data-jeju-font-notice]").forEach(element => {
+          element.hidden = true;
+        });
+        document.getElementById(notice.dataset.jejuFontNotice).focus();
+      });
+      notice.append(close);
+    });
     document.querySelectorAll("[data-welcome-language]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.welcomeLanguage === currentLanguage));
     });
@@ -1522,6 +1597,7 @@
     }
 
     els.newPointScore.value = selectedValue;
+    els.newPointScore.setCustomValidity("");
   }
 
   function hasDecision() {
@@ -1774,12 +1850,28 @@
   }
 
   function slugify(value) {
-    return value
+    const slug = value
       .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9가-힣]+/gi, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 48) || "goose-choose";
+      .replace(/[^a-z0-9가-힣\u1100-\u11ff\ua960-\ua97f\ud7b0-\ud7ff\u302e-\u302f]+/gi, "-")
+      .replace(/^-+|-+$/g, "");
+    const graphemes = typeof Intl.Segmenter === "function"
+      ? new Intl.Segmenter(currentLocale()).segment(slug)
+      // Older browsers keep runs of jamo and tone marks with a preceding Hangul syllable.
+      : Array.from(slug.matchAll(/[가-힣]?[\u1100-\u11ff\ua960-\ua97f\ud7b0-\ud7ff\u302e-\u302f]+|./gu),
+          ([segment]) => ({ segment }));
+    const encoder = new TextEncoder();
+    let filename = "";
+    let bytes = 0;
+    let count = 0;
+    for (const { segment } of graphemes) {
+      // Leave space for the version and extension on filesystems with a 255-byte limit.
+      bytes += encoder.encode(segment).length;
+      if (count === 48 || bytes > 240) break;
+      filename += segment;
+      count += 1;
+    }
+    return filename || "goose-choose";
   }
 
   function encodeStateBlock(value) {
@@ -1811,7 +1903,7 @@
     if (!imported || imported.app !== "goose-choose" || !Array.isArray(imported.points)) return null;
 
     return {
-      language: translations[imported.language] ? imported.language : currentLanguage,
+      language: Object.prototype.hasOwnProperty.call(localeData, imported.language) ? imported.language : currentLanguage,
       theme: ["light", "dark", "system"].includes(imported.theme) ? imported.theme : currentTheme,
       decision: typeof imported.decision === "string" ? imported.decision : "",
       decisionMode: imported.decisionMode === "custom" ? "custom" : "default",
@@ -1844,7 +1936,7 @@
     const lines = [`## ${title}`];
     if (!points.length) {
       lines.push("");
-      lines.push("_None_");
+      lines.push(`_${t("emptyExport")}_`);
       return lines.join("\n");
     }
 
@@ -2025,7 +2117,8 @@
       section.append(date);
 
       const list = document.createElement("ul");
-      const items = release.items[currentLanguage] || release.items.en;
+      const items = supplementalTranslations[currentLanguage]?.updates?.[release.version]
+        || release.items[currentLanguage] || release.items.en;
       items.forEach((item) => {
         const listItem = document.createElement("li");
         const emphasizedLabel = item.match(/^\*\*(.+?)\*\*(.*)$/);
@@ -2102,7 +2195,8 @@
       if (!event.target.closest(".welcome-settings")) closeSettings();
     });
     dialog.addEventListener("focusin", (event) => {
-      if (!event.target.closest(".welcome-settings")) closeSettings();
+      // Safari moves focus to the dialog itself before clicking a menu option.
+      if (event.target !== dialog && !event.target.closest(".welcome-settings")) closeSettings();
     });
     dialog.addEventListener("keydown", (event) => {
       const active = settings.find(({ panel }) => !panel.hidden);
@@ -2177,6 +2271,7 @@
 
     els.languagePicker.value = currentLanguage;
     els.languagePicker.addEventListener("change", () => {
+      if (!els.languagePicker.value) return;
       currentLanguage = els.languagePicker.value;
       localStorage.setItem(LANGUAGE_KEY, currentLanguage);
       applyLanguage();
@@ -2212,6 +2307,11 @@
       update();
       renderNewPointScoreOptions();
     });
+
+    els.newPointScore.addEventListener("invalid", () => {
+      els.newPointScore.setCustomValidity(supplementalTranslations[currentLanguage]?.strings.chooseScoreValidation || "");
+    });
+    els.newPointScore.addEventListener("change", () => els.newPointScore.setCustomValidity(""));
 
     els.addPointForm.addEventListener("submit", (event) => {
       event.preventDefault();

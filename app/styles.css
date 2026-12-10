@@ -1,4 +1,5 @@
 :root {
+  --interface-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light;
   --bg: #fbf4e8;
   --canvas-top: #fbf4e8;
@@ -40,7 +41,7 @@
   --yay: #2f8f5b;
   --yay-soft: #def3e4;
   --focus: #2166a5;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Historical Hangul", var(--interface-font);
 }
 
 :root[data-theme="dark"] {
@@ -1767,6 +1768,7 @@ body.welcome-open { overflow: hidden; }
 
 .welcome-options {
   position: absolute;
+  z-index: 3;
   right: 0;
   top: calc(100% + .375rem);
   min-width: 9rem;
@@ -1947,4 +1949,108 @@ body.welcome-open { overflow: hidden; }
   .welcome-steps,
   .welcome-dialog .primary-button { margin-top: 1rem; }
   .welcome-steps li { gap: .625rem; padding: .55rem .625rem; }
+}
+
+@font-face {
+  font-family: "Nanum Barun Gothic YetHangul";
+  src: url("assets/fonts/NanumBarunGothic-YetHangul.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Keep the default stack for ordinary text. Give entire conjoining jamo
+   sequences the same font even inside text entered in another language. */
+@font-face {
+  font-family: "Historical Hangul";
+  src: url("assets/fonts/NanumBarunGothic-YetHangul.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+A960-A97F, U+D7B0-D7FF, U+302E-302F;
+  font-display: swap;
+}
+
+:lang(jje) {
+  font-family: "Nanum Barun Gothic YetHangul", var(--interface-font);
+}
+
+/* The language name uses modern Hangul, so displaying it in the menu
+   in another language does not need the historical font. */
+html:not(:lang(jje)) :is(option[value="jje"], [data-welcome-language="jje"]) {
+  font-family: inherit;
+}
+
+.welcome-dialog:lang(jje) .welcome-content {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(jje) :is(.result-card h1, .random-page-head h1, .legal-page-head h1) {
+  line-height: 1.2;
+}
+
+.language-setting {
+  position: relative;
+}
+
+.jeju-font-notice {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + .4rem);
+  inset-inline-end: 0;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: .65rem 2.65rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.jeju-font-notice p {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.jeju-font-notice p + p {
+  margin-block-start: .45rem;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.jeju-notice-close {
+  position: absolute;
+  inset-block-start: .2rem;
+  inset-inline-end: .2rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.jeju-notice-close:hover {
+  background: var(--control-hover-bg);
+}
+
+.welcome-dialog .jeju-font-notice {
+  width: min(21rem, calc(100vw - 4rem));
+}
+
+#welcomeLanguageOptions:not([hidden]) + .jeju-font-notice {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .header-actions {
+    position: relative;
+  }
+
+  .language-setting {
+    position: static;
+  }
+
+  .language-setting .jeju-font-notice {
+    inset-inline: 0 auto;
+  }
 }

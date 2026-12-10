@@ -11,14 +11,14 @@ root, then open `http://localhost:8765/`.
 
 ## Language routes and previews
 
-`/` opens English, `/ko/` Korean, and `/ga/` Irish. The URL takes precedence
+`/` opens English, `/ko/` Korean, `/ga/` Irish, and `/jje/` Jeju (제주어). The URL takes precedence
 over previously saved language preferences. The selector updates browser history
 without reloading; Back/Forward and Markdown imports keep the language in sync.
 The legacy `/app/index.html` entry still works and normalizes to `/` when hosted.
 
 All entries load the same `app/shell.js`, `app/app.js`, stylesheet, and assets.
 Edit the interface in `app/shell.html` and preview names/descriptions in
-`app/locales.json`, then run:
+`app/locales.json`. Edit Jeju interface copy in `app/translations/jje.json`, then run:
 
 ```sh
 python3 scripts/build-pages.py
@@ -36,12 +36,15 @@ With the local server running, Playwright available to Node, and Chrome installe
 run `node tests/language-routes.cjs` for the route and application regression checks.
 Set `TEST_URL` to test a different server. After deployment, confirm the production
 language URLs and `previewimage.png` return HTTP 200; local tests do not deploy files.
+Run `node tests/welcome.cjs` for onboarding and `node tests/jeju.cjs` for Jeju
+font, Unicode, and localization checks. See [Jeju localization review](JEJU_LOCALIZATION_REVIEW.md)
+and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
 - Score considerations from strongly nay to strongly yea
 - Use the default yea/nay framing or custom decision labels
 - Break ties with Slots or a two-option blackjack chooser with wildcard jokers
-- Switch between English, Korean, and Irish
+- Switch between English, Korean, Irish, and Jeju
 - Export and reload a decision as Markdown
 - Use light, dark, or system theme

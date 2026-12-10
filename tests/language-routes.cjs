@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
     for (const [lang, locale] of Object.entries(locales)) {
       const response = await page.goto(base + '/' + locale.path);
       const html = await response.text();
-      assert(html.includes(`<html lang="${lang}">`));
+      assert.match(html, new RegExp(`<html lang="${lang}"[\\s>]`));
       assert(html.includes(`<meta property="og:title" content="${locale.title}">`));
       assert(html.includes(`<meta property="og:description" content="${locale.description}">`));
       assert(html.includes('content="https://unpixelated-ideas.github.io/goosechoose/previewimage.png"'));

@@ -1,28 +1,32 @@
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Goose Choose home">
+      <a class="brand" href="#top" aria-label="Goose Choose home" data-i18n-label="brandHome">
         <span class="asset-frame logo-frame" data-asset-name="assets/goose-choose-logo.png">
           <img src="assets/goose-choose-logo.png" alt="" data-asset>
           <span class="asset-label">assets/goose-choose-logo.png</span>
         </span>
         <span data-i18n="appName">Goose Choose</span>
       </a>
-      <nav class="header-actions" aria-label="App actions">
-        <label class="language-picker">
-          <span class="sr-only">Language</span>
-          <select id="languagePicker" aria-label="Language">
-            <option value="en">English</option>
-            <option value="ko">한국어</option>
-            <option value="ga">Gaeilge</option>
-          </select>
-        </label>
-        <div class="theme-toggle" role="group" aria-label="Theme options">
+      <nav class="header-actions" aria-label="App actions" data-i18n-label="appActions">
+        <div class="language-setting">
+          <label class="language-picker">
+            <span class="sr-only" data-i18n="languagePickerLabel">Language</span>
+            <select id="languagePicker" aria-label="Language" data-i18n-label="languagePickerLabel">
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+              <option value="ga">Gaeilge</option>
+              <option value="jje" lang="jje">제주어</option>
+            </select>
+          </label>
+          <aside class="jeju-font-notice" data-jeju-font-notice="languagePicker" hidden></aside>
+        </div>
+        <div class="theme-toggle" role="group" aria-label="Theme options" data-i18n-label="themeOptions">
           <button class="theme-option" type="button" data-theme-choice="light" data-i18n="themeLight">Light</button>
           <button class="theme-option" type="button" data-theme-choice="dark" data-i18n="themeDark">Dark</button>
           <button class="theme-option active" type="button" data-theme-choice="system" data-i18n="themeSystem">System</button>
         </div>
         <label class="theme-picker">
-          <span class="sr-only">Appearance</span>
-          <select id="themePicker" aria-label="Appearance">
+          <span class="sr-only" data-i18n="appearancePickerLabel">Appearance</span>
+          <select id="themePicker" aria-label="Appearance" data-i18n-label="appearancePickerLabel">
             <option value="light" data-i18n="themeLight">Light</option>
             <option value="dark" data-i18n="themeDark">Dark</option>
             <option value="system" data-i18n="themeSystem">System</option>
@@ -37,21 +41,21 @@
 
     <main id="top" class="app-shell">
       <section class="home-view" id="homeView">
-      <section class="decision-card" aria-label="Decision">
+      <section class="decision-card" aria-label="Decision" data-i18n-label="decisionRegion">
         <div class="decision-copy">
           <p class="eyebrow" data-i18n="decisionPrompt">What should the goose choose?</p>
-          <label class="sr-only" for="decisionInput">Decision</label>
+          <label class="sr-only" for="decisionInput" data-i18n="decisionRegion">Decision</label>
           <input id="decisionInput" class="decision-input" type="text" placeholder="Start typing here…" autocomplete="off" data-i18n-placeholder="decisionPlaceholder">
           <p class="help-text" data-i18n="decisionHelp">This should be a decision you can answer with a yea or a nay.</p>
           <div class="decision-mode-row">
-            <div class="decision-mode-toggle" role="group" aria-label="Decision options">
+            <div class="decision-mode-toggle" role="group" aria-label="Decision options" data-i18n-label="decisionOptions">
               <button class="decision-mode-option active" type="button" data-mode-choice="default" data-i18n="modeDefault">Yea &amp; Nay</button>
               <button class="decision-mode-option" type="button" data-mode-choice="custom" data-i18n="modeCustom">Custom</button>
             </div>
             <div class="custom-label-fields" id="customLabelFields" hidden>
-              <label class="sr-only" for="customNegative">First option</label>
+              <label class="sr-only" for="customNegative" data-i18n="firstOptionLabel">First option</label>
               <input id="customNegative" class="custom-label-input" type="text" placeholder="Option 1" data-i18n-placeholder="customNegativePlaceholder">
-              <label class="sr-only" for="customPositive">Second option</label>
+              <label class="sr-only" for="customPositive" data-i18n="secondOptionLabel">Second option</label>
               <input id="customPositive" class="custom-label-input" type="text" placeholder="Option 2" data-i18n-placeholder="customPositivePlaceholder">
             </div>
           </div>
@@ -71,9 +75,9 @@
           <p data-i18n="addPointHelp">Write one consideration, choose its score, and Goose Choose will place it in the right column.</p>
         </div>
         <form class="add-point-form" id="addPointForm">
-          <label class="sr-only" for="newPointText">Point description</label>
+          <label class="sr-only" for="newPointText" data-i18n="pointDescriptionLabel">Point description</label>
           <input id="newPointText" class="new-point-input" type="text" placeholder="Add a consideration" autocomplete="off" data-i18n-placeholder="pointPlaceholder">
-          <label class="sr-only" for="newPointScore">Point score</label>
+          <label class="sr-only" for="newPointScore" data-i18n="pointScoreLabel">Point score</label>
           <select id="newPointScore" class="score-select new-point-score" required>
             <option value="" data-i18n="chooseScore">Choose score</option>
           </select>
@@ -81,7 +85,7 @@
         </form>
       </section>
 
-      <section class="points-grid" aria-label="Decision points">
+      <section class="points-grid" aria-label="Decision points" data-i18n-label="decisionPoints">
         <article class="point-column nay" data-column="nay">
           <div class="column-head">
             <p class="eyebrow" data-i18n="nayPoints">Nay points</p>
@@ -95,7 +99,7 @@
             <p class="eyebrow" data-i18n="neutralPoints">Neutral points</p>
             <p data-i18n="neutralHelp">Facts or considerations that don't push either way.</p>
           </div>
-          <ul class="point-list" id="neutralList" aria-label="Neutral points"></ul>
+          <ul class="point-list" id="neutralList" aria-label="Neutral points" data-i18n-label="neutralRegion"></ul>
         </article>
 
         <article class="point-column yay" data-column="yay">
@@ -112,7 +116,7 @@
           <p class="eyebrow" id="scoring-heading" data-i18n="scoringHeading">Scoring guide</p>
           <p data-i18n="scoringHelp">Score each point from -5 (strongly nay) to +5 (strongly yea).</p>
         </div>
-        <div class="score-strip" aria-label="Scale from -5 strongly nay to +5 strongly yea">
+        <div class="score-strip" aria-label="Scale from -5 strongly nay to +5 strongly yea" data-i18n-label="scoreScale">
           <div class="score-numbers" aria-hidden="true">
             <span>-5</span><span>-4</span><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span>
           </div>
@@ -146,7 +150,7 @@
           </div>
         </div>
 
-        <div class="decision-spectrum" aria-label="Decision spectrum">
+        <div class="decision-spectrum" aria-label="Decision spectrum" data-i18n-label="decisionSpectrum">
           <div class="spectrum-labels">
             <span data-i18n="definitelyNay">Definitely Nay</span>
             <span data-i18n="neutral">Neutral</span>
@@ -180,7 +184,7 @@
           </div>
         </div>
 
-        <div class="tool-tabs" role="tablist" aria-label="Random chooser tools">
+        <div class="tool-tabs" role="tablist" aria-label="Random chooser tools" data-i18n-label="randomTools">
           <button class="tool-tab active" id="slotTab" type="button" role="tab" aria-selected="true" aria-controls="slotTool" data-tool-choice="slot" data-i18n="slots">Slots</button>
           <button class="tool-tab" id="blackjackTab" type="button" role="tab" aria-selected="false" aria-controls="blackjackTool" data-tool-choice="blackjack" data-i18n="blackjack">Blackjack</button>
         </div>
@@ -222,11 +226,11 @@
                   <div class="joker-choice-grid">
                     <label>
                       <span data-i18n="rank">Rank</span>
-                      <select id="jokerRankSelect" aria-label="Rank"></select>
+                      <select id="jokerRankSelect" aria-label="Rank" data-i18n-label="rankPickerLabel"></select>
                     </label>
                     <label>
                       <span data-i18n="suit">Suit</span>
-                      <select id="jokerSuitSelect" aria-label="Suit"></select>
+                      <select id="jokerSuitSelect" aria-label="Suit" data-i18n-label="suitPickerLabel"></select>
                     </label>
                   </div>
                   <button class="primary-button" id="applyJoker" type="button" data-i18n="applyJoker">Apply joker</button>
@@ -298,7 +302,7 @@
 
     <div class="modal-backdrop" id="updateLogModal" hidden>
       <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle">
-        <button class="modal-close" id="closeUpdateLog" type="button" aria-label="Close">×</button>
+        <button class="modal-close" id="closeUpdateLog" type="button" aria-label="Close" data-i18n-label="close">×</button>
         <p class="eyebrow" id="updateLogTitle" data-i18n="updateLog">Update Log</p>
         <div class="update-log-content" id="updateLogContent"></div>
       </section>
@@ -319,7 +323,9 @@
               <button type="button" data-welcome-language="en" lang="en" aria-pressed="false">English</button>
               <button type="button" data-welcome-language="ko" lang="ko" aria-pressed="false">한국어</button>
               <button type="button" data-welcome-language="ga" lang="ga" aria-pressed="false">Gaeilge</button>
+              <button type="button" data-welcome-language="jje" lang="jje" aria-pressed="false">제주어</button>
             </div>
+            <aside class="jeju-font-notice" data-jeju-font-notice="welcomeLanguage" hidden></aside>
           </div>
         </div>
       </div>

@@ -2,16 +2,29 @@
   "en": {
     "title": "Goose Choose",
     "description": "A simple way to weigh your options and make a decision.",
-    "path": ""
+    "path": "",
+    "formatLocale": "en-US"
   },
   "ko": {
     "title": "구스추스",
     "description": "선택지를 비교하고 결정을 내리는 간단한 방법.",
-    "path": "ko/"
+    "path": "ko/",
+    "formatLocale": "ko-KR"
   },
   "ga": {
     "title": "Gús Tsús",
     "description": "Bealach simplí le do roghanna a mheá agus cinneadh a dhéanamh.",
-    "path": "ga/"
+    "path": "ga/",
+    "formatLocale": "ga-IE"
+  },
+  "jje": {
+    "title": "구스추스",
+    "description": "어느 쪽이 나은지 거위영 ᄀᆞ찌 따졍 골라 봅서.",
+    "path": "jje/",
+    "nativeName": "제주어",
+    "englishName": "Jeju",
+    "direction": "ltr",
+    "formatLocale": "ko-KR",
+    "noscript": "구스추스를 쓰려면 JavaScript를 켭서."
   }
 }

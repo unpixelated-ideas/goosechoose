@@ -13,6 +13,21 @@ const assert = require('node:assert/strict');
     assert(await open());
     assert.equal(await page.locator('.welcome-conclusion').count(), 0);
     assert.equal(await page.locator(':focus').getAttribute('id'), 'welcomeTitle');
+    // WebKit may focus the dialog itself when the pointer presses a menu option.
+    for (const [name, choice] of [['Theme', 'dark'], ['Language', 'ko']]) {
+      await page.locator(`#welcome${name}`).click();
+      await page.locator('#welcomeDialog').evaluate(dialog => {
+        dialog.tabIndex = -1;
+        dialog.focus();
+        dialog.removeAttribute('tabindex');
+      });
+      await page.locator(`[data-welcome-${name.toLowerCase()}="${choice}"]`).click();
+    }
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+    await page.locator('#welcomeLanguage').click();
+    await page.locator('[data-welcome-language="en"]').click();
+    await page.locator('#welcomeTitle').focus();
     await page.keyboard.press('Shift+Tab');
     assert.equal(await page.locator(':focus').getAttribute('id'), 'welcomeRemember');
     await page.keyboard.press('Tab');
@@ -38,13 +53,13 @@ const assert = require('node:assert/strict');
     assert(await newSession.locator('#welcomeDialog').evaluate(d => d.open));
     await newSession.close();
     await page.locator('#howItWorksButton').click();
-    for (const lang of ['en', 'ko', 'ga']) {
+    for (const lang of ['en', 'ko', 'ga', 'jje']) {
       await page.locator('#welcomeLanguage').click();
       await page.locator(`[data-welcome-language="${lang}"]`).click();
       assert(await open());
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.equal(await page.locator('#welcomeTitle').innerText(), {
-        en: 'Welcome to Goose Choose', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!'
+        en: 'Welcome to Goose Choose', ko: '구스추즈에 오신 걸 환영해요!', ga: 'Fáilte go Gús Tsús!', jje: 'ᄒᆞᆫ저 옵서예'
       }[lang]);
       assert.equal(await page.locator('#closeWelcome').count(), 0);
       for (const theme of ['light', 'dark', 'system']) {
