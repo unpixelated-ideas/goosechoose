@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "v0.9.2";
+  const APP_VERSION = "v0.9.3";
   const STORAGE_KEY = "goose-choose-state-v1";
   const LANGUAGE_KEY = "goose-choose-language";
   const JEJU_NOTICE_KEY = "goose-choose-jeju-notice-dismissed";
@@ -14,6 +14,15 @@
   const localeData = window.GooseChooseLocales;
   const supplementalTranslations = window.GooseChooseTranslations;
   const UPDATE_LOG = [
+    {
+      version: "v0.9.3",
+      date: "2026-12-20",
+      items: {
+        en: ["Refreshed the interface to make Goose Choose easier to use."],
+        ko: ["Goose Choose를 더 쉽게 사용할 수 있도록 화면 구성을 개선했습니다."],
+        ga: ["Rinneadh athnuachan ar an gcomhéadan chun Goose Choose a dhéanamh níos éasca le húsáid."]
+      }
+    },
     {
       version: "v0.9.2",
       date: "2026-12-09",
@@ -717,7 +726,6 @@
     closeUpdateLog: document.getElementById("closeUpdateLog"),
     comingSoonTip: document.getElementById("comingSoonTip"),
     themePicker: document.getElementById("themePicker"),
-    themeOptions: document.querySelectorAll("[data-theme-choice]"),
     homeView: document.getElementById("homeView"),
     randomView: document.getElementById("randomView"),
     privacyView: document.getElementById("privacyView"),
@@ -835,7 +843,7 @@
 
   function scoreLabel(score) {
     if (score === 0) return `0 ${t("neutral")}`;
-    const displayScore = formatScore(isCustomMode() ? Math.abs(score) : score);
+    const displayScore = formatScore(score);
     const side = score < 0 ? "negative" : "positive";
     const label = Math.abs(score) === 5 ? strongSideLabel(side) : sideLabel(side);
     return `${displayScore} ${label}`;
@@ -990,6 +998,7 @@
     });
 
     const results = Array.from({ length: 3 }, () => Math.random() < 0.5 ? "negative" : "positive");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finishSlotSpin(results);
     const stoppingReels = new Set();
     slotTimer = setInterval(() => {
       els.slotReels.forEach((reel, index) => {
@@ -1569,19 +1578,34 @@
     document.documentElement.dataset.themePreference = currentTheme;
     document.documentElement.style.colorScheme = theme;
     updateThemeColor();
-    els.themeOptions.forEach((button) => {
-      const active = button.dataset.themeChoice === currentTheme;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
     els.themePicker.value = currentTheme;
     document.querySelectorAll("[data-welcome-theme]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.welcomeTheme === currentTheme));
     });
   }
 
+  const files = document.getElementById("files");
+  const filters = document.getElementById("filters");
+  const scale = document.getElementById("scale");
+  const undoBar = document.getElementById("undoBar");
+  const workspaceCopy = {
+    en: ["Decision menu", "All", "Points", "Point removed", "Undo", "Replace this decision with the imported file?", "Tie", "No leaning yet"],
+    es: ["Menú de decisión", "Todos", "Puntos", "Punto eliminado", "Deshacer", "¿Reemplazar esta decisión con el archivo importado?", "Empate", "Sin tendencia aún"],
+    ga: ["Roghchlár cinnidh", "Uile", "Pointí", "Pointe bainte", "Cealaigh", "An bhfuil fonn ort an comhad iompórtáilte a chur in áit an chinnidh seo?", "Comhscór", "Gan chlaonadh fós"],
+    ko: ["결정 메뉴", "전체", "고려 사항", "항목을 삭제했습니다", "실행 취소", "가져온 파일로 현재 결정을 바꿀까요?", "동점", "아직 중립"],
+    jje: ["결정 메뉴", "전부", "고려 사항", "항목을 지웠수다", "되돌리기", "가져온 파일로 지금 결정을 바꾸쿠과?", "동점", "아직 중립"]
+  };
+  let filter = "all";
+  let undoTimer;
+  function syncScale() {
+    for (const button of scale.children) {
+      button.setAttribute("aria-pressed", button.value === els.newPointScore.value);
+    }
+  }
+
   function renderNewPointScoreOptions() {
     const selectedValue = els.newPointScore.value;
+    scale.replaceChildren();
     els.newPointScore.innerHTML = "";
 
     const prompt = document.createElement("option");
@@ -1594,9 +1618,21 @@
       option.value = String(value);
       option.textContent = scoreLabel(value);
       els.newPointScore.append(option);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.value = option.value;
+      button.textContent = formatScore(value);
+      button.title = option.textContent;
+      button.setAttribute("aria-label", option.textContent);
+      button.addEventListener("click", () => {
+        els.newPointScore.value = button.value;
+        els.newPointScore.dispatchEvent(new Event("change"));
+      });
+      scale.append(button);
     }
 
     els.newPointScore.value = selectedValue;
+    syncScale();
     els.newPointScore.setCustomValidity("");
   }
 
@@ -1609,7 +1645,7 @@
     els.lockedWorkspace.classList.toggle("is-locked", locked);
     els.lockedWorkspace.setAttribute("aria-disabled", String(locked));
     els.lockedWorkspace.querySelectorAll("input, select, button").forEach((control) => {
-      control.disabled = locked;
+      if (!filters.contains(control)) control.disabled = locked;
     });
   }
 
@@ -1634,6 +1670,8 @@
         };
       }
     } catch {
+      undoBar.hidden = true;
+      filter = "all";
       state = { decision: "", decisionMode: "default", customLabels: { negative: "", positive: "" }, points: [] };
     }
   }
@@ -1708,14 +1746,18 @@
     const main = document.createElement("div");
     main.className = "point-main";
 
-    const input = document.createElement("input");
+    const input = document.createElement("textarea");
     input.className = "point-text";
-    input.type = "text";
+    input.rows = 1;
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); input.blur(); }
+    });
     input.value = point.text;
     input.placeholder = t("pointPlaceholder");
     input.setAttribute("aria-label", t("pointDescription"));
     input.addEventListener("input", () => {
-      point.text = input.value;
+      point.text = input.value.replace(/[\r\n]+/g, " ");
+      if (point.text !== input.value) input.value = point.text;
       saveState();
     });
 
@@ -1765,7 +1807,17 @@
     remove.textContent = "×";
     remove.setAttribute("aria-label", t("removePoint"));
     remove.addEventListener("click", () => {
-      state.points = state.points.filter((item) => item.id !== point.id);
+      const index = state.points.indexOf(point);
+      state.points.splice(index, 1);
+      clearTimeout(undoTimer);
+      undoBar.hidden = false;
+      undoBar.querySelector("button").onclick = () => {
+        state.points.splice(index, 0, point);
+        undoBar.hidden = true;
+        filter = "all";
+        update();
+      };
+      undoTimer = setTimeout(() => { undoBar.hidden = true; }, 7000);
       update();
     });
 
@@ -1786,10 +1838,39 @@
   }
 
   function renderLists() {
+    const [menu, all, pointsLabel, removed, undo] = workspaceCopy[currentLanguage];
+    files.querySelector("summary").setAttribute("aria-label", menu);
+    undoBar.firstElementChild.textContent = removed;
+    undoBar.lastElementChild.textContent = undo;
+    document.getElementById("pointCount").textContent = pointsLabel + " · " + state.points.length;
+    els.lockedWorkspace.classList.toggle("has-data", !!state.points.length);
+    els.lockedWorkspace.classList.toggle("custom", isCustomMode());
+    if (!state.points.some(point => classify(point.score) === filter)) filter = "all";
+    filters.setAttribute("aria-label", pointsLabel);
+    filters.replaceChildren();
+    const names = {all, nay: sideLabel("negative"), neutral: t("neutral"), yay: sideLabel("positive")};
+    for (const [key, name] of Object.entries(names)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = name;
+      btn.disabled = key !== "all" && !state.points.some(p => classify(p.score) === key);
+      btn.dataset.key = key;
+      btn.setAttribute("aria-pressed", key === filter);
+      btn.onclick = () => {
+        filter = key;
+        renderLists();
+        filters.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+      filters.append(btn);
+    }
+    syncScale();
     for (const [category, list] of Object.entries(els.lists)) {
       list.innerHTML = "";
       const points = state.points.filter((point) => classify(point.score) === category);
       const column = list.closest(".point-column");
+      column.classList.toggle("filtered", filter !== "all" && filter !== category);
+      column.querySelector(".column-head p:last-child").textContent =
+        pointsLabel + " · " + points.length + "   /   " + t("totalScore") + " " + formatScore(points.reduce((sum,p) => sum+p.score,0));
       column?.classList.toggle("has-points", points.length > 0);
       column?.classList.toggle("is-empty", points.length === 0);
 
@@ -1808,7 +1889,9 @@
     const copy = resultFor(result.normalizedScore, result.scoredCount);
     const markerPercent = ((result.normalizedScore + 1) / 2) * 100;
 
-    els.resultLabel.textContent = copy.label;
+    const tied = result.scoredCount && !result.actualScore;
+    els.resultLabel.textContent = tied ? workspaceCopy[currentLanguage][6]
+      : !result.scoredCount && state.points.length ? workspaceCopy[currentLanguage][7] : copy.label;
     els.resultDecision.textContent = isCustomMode()
       ? `${state.decision.trim()} (${sideLabel("negative")} / ${sideLabel("positive")})`
       : state.decision.trim();
@@ -1840,13 +1923,15 @@
       score
     };
 
+    filter = "all";
     state.points.push(point);
     els.newPointText.value = "";
     els.newPointScore.value = "";
     update();
 
     const input = document.querySelector(`[data-id="${point.id}"] .point-text`);
-    if (input) input.focus();
+    input?.closest("li").classList.add("just-added");
+    els.newPointText.focus();
   }
 
   function slugify(value) {
@@ -2009,6 +2094,10 @@
         return;
       }
 
+      if (hasMeaningfulData() && !window.confirm(workspaceCopy[currentLanguage][5])) return;
+      undoBar.hidden = true;
+      filter = "all";
+      els.newPointText.value = els.newPointScore.value = "";
       currentLanguage = imported.language;
       currentTheme = imported.theme;
       localStorage.setItem(LANGUAGE_KEY, currentLanguage);
@@ -2080,7 +2169,7 @@
   }
 
   function showComingSoon(target, message = t("comingSoon")) {
-    const rect = target.getBoundingClientRect();
+    const rect = files.contains(target) ? files.getBoundingClientRect() : target.getBoundingClientRect();
     const showBelow = rect.top < 72;
     els.comingSoonTip.textContent = message;
     els.comingSoonTip.style.setProperty("--tip-left", `${rect.left + rect.width / 2}px`);
@@ -2308,6 +2397,16 @@
       renderNewPointScoreOptions();
     });
 
+    document.addEventListener("click", event => {
+      if (!files.contains(event.target) || event.target.closest(".file-panel")) files.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && files.open) {
+        files.open = false;
+        files.querySelector("summary").focus();
+      }
+    });
+    els.newPointScore.addEventListener("change", syncScale);
     els.newPointScore.addEventListener("invalid", () => {
       els.newPointScore.setCustomValidity(supplementalTranslations[currentLanguage]?.strings.chooseScoreValidation || "");
     });
@@ -2328,6 +2427,8 @@
 
     els.clearAll.addEventListener("click", async () => {
       if (hasMeaningfulData() && !await confirmClearDecision()) return;
+      undoBar.hidden = true;
+      filter = "all";
       state = { decision: "", decisionMode: "default", customLabels: { negative: "", positive: "" }, points: [] };
       els.decisionInput.value = "";
       els.newPointText.value = "";
@@ -2343,13 +2444,6 @@
       resetWelcome();
     });
 
-    els.themeOptions.forEach((button) => {
-      button.addEventListener("click", () => {
-        currentTheme = button.dataset.themeChoice;
-        localStorage.setItem(THEME_KEY, currentTheme);
-        applyTheme();
-      });
-    });
 
     els.themePicker.addEventListener("change", () => {
       currentTheme = els.themePicker.value;

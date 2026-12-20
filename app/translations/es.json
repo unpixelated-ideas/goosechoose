@@ -285,7 +285,7 @@
   },
   "updates": {
     "v0.9.2": [
-      "Se añadió el jeju, una lengua de la familia coreánica."
+      "Se amplió la compatibilidad de idiomas para incluir el español y el jeju, una lengua de la familia coreánica."
     ],
     "v0.9.1": [
       "Se renovó el diseño de la ventana de bienvenida."

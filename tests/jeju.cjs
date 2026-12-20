@@ -76,13 +76,14 @@ const { strings, legal, updates, fontNotice } = require('../app/translations/jje
     const decision = '가'.repeat(47) + 'ᄒᆞᆫ저 옵서예';
     await page.locator('#decisionInput').fill(decision);
     await page.locator('#newPointText').fill('ᄆᆞᆯ');
-    await page.locator('#addPointForm button').click();
+    await page.locator('#addPointForm button[type=submit]').click();
     assert.equal(await page.locator('#newPointScore').evaluate(el => el.validationMessage), strings.chooseScoreValidation);
     await page.locator('#newPointScore').selectOption('3');
-    await page.locator('#addPointForm button').click();
+    await page.locator('#addPointForm button[type=submit]').click();
     assert.equal(await page.locator('#totalScore').innerText(), '+3');
 
     const downloadEvent = page.waitForEvent('download');
+    await page.locator('#files summary').click();
     await page.locator('#exportMarkdown').click();
     const download = await downloadEvent;
     assert.match(download.suggestedFilename(), /ᄒᆞᆫ-v[\d.]+\.md$/);
@@ -100,6 +101,7 @@ const { strings, legal, updates, fontNotice } = require('../app/translations/jje
     await page.waitForURL('**/jje/');
     assert.equal(await page.locator('html').getAttribute('lang'), 'jje');
     await page.goForward();
+    page.once('dialog', dialog => dialog.accept());
     await page.locator('#markdownFileInput').setInputFiles(file);
     await page.waitForURL('**/jje/');
     assert.equal(await page.locator('#decisionInput').inputValue(), decision);

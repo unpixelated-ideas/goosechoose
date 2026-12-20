@@ -323,6 +323,9 @@ window.GooseChooseTranslations = {
       ]
     },
     "updates": {
+      "v0.9.3": [
+        "Se renovó la interfaz para facilitar el uso de Goose Choose."
+      ],
       "v0.9.2": [
         "Se amplió la compatibilidad de idiomas para incluir el español y el jeju, una lengua de la familia coreánica."
       ],
@@ -655,6 +658,9 @@ window.GooseChooseTranslations = {
       ]
     },
     "updates": {
+      "v0.9.3": [
+        "구스추스를 더 쉽게 쓸 수 잇게 화면을 새롭게 고쳣수다."
+      ],
       "v0.9.1": [
         "첫 안내 창 모양을 새롭게 고쳣수다."
       ],
